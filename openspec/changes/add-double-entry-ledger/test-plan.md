@@ -54,6 +54,21 @@ user interface). Test titles are binding: a renamed test updates its row.
 | Memory store guarantees | U, I | `storage/memoryStore.test.ts` "passes every store contract check"; `test/integration/storeContract.test.ts` "the published memory store passes the published contract" |
 | A broken store fails the contract | U, I | `storage/storeContract.test.ts` "a store that accepts a duplicate source key fails the unique source key check"; `test/integration/storeContract.test.ts` "the contract fails a store that breaks each guarantee" |
 
+## Additional tests (beyond the scenario rows above)
+
+| Covers | Layer | Test |
+|---|---|---|
+| Bad amounts and dates; L3 hostile input; L6 opaque keys | U | `common/calendarDay.test.ts` "accepts existing days, leap days included"; `journal/entrySchema.test.ts` "refuses impossible dates and dates with times at the date path", "refuses a __proto__ reference key, control characters, too many lines and extra fields", "refuses a sub-account or reference value that is not an opaque key or short text", "stores text in NFC and fills the defaults" |
+| Sums stay safe integers (D2) | U | `journal/balance.test.ts` "reports amountOverflow when a currency adds up beyond the safe integer range" |
+| Updating and retiring accounts | U | `ledger/ledger.accounts.test.ts` "updating an account changes only its name, description and active flag" |
+| A refused entry lists every problem | U | `ledger/ledger.posting.test.ts` "lists every problem of a refused entry and stores nothing" |
+| Idempotent reversal | U | `ledger/ledger.reversal.test.ts` "a retried reversal under the same source key returns it as duplicate" |
+| Report queries are validated | U | `ledger/ledger.reports.test.ts` "refuses report queries with impossible dates, reversed periods or unknown accounts" |
+| Statement per sub-account; contra income | U | `reports/accountStatement.test.ts` "with a sub-account, shows only that sub-account's lines"; `reports/incomeStatement.test.ts` "a contra income account reduces total income" |
+| Memory store bounds | U | `storage/memoryStore.test.ts` "rejects a limit outside 1 to 1,000 and a cursor it did not issue" |
+| The contract fails each broken store | U | `storage/storeContract.test.ts` "a store that accepts a second reversal fails the unique reversal check", "a store that returns entries out of order fails the ordering check", "a store that returns more than the limit fails the paging and limit check", "names the check and keeps the cause when the store itself throws" |
+| Worked example E1a/E1b, E4a, E4b, E6 and the balance sheet | I | `test/integration/galleryScenario.test.ts` "the fee arriving later (E1a, E1b) leaves the same balances as one entry", "a full refund keeps the fee as the gallery's only cost", "a partial refund returns a tenth of the price, tax and surcharge", "the tax remittance clears sales tax payable", "the balance sheet balances through the whole scenario" |
+
 ## Mutation check (GATE 2b, by inspection)
 
 | Implementation line | Test that turns red when it is deleted |

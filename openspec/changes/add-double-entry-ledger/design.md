@@ -182,6 +182,20 @@ Baseline target `widely` (`.mwgrc`). The library has no HTML, CSS or DOM code, s
 - **E2E:** none; there is no user interface.
 - Mutation check by inspection (test-plan.md).
 
+### As built (2026-12-23)
+
+Accepted refinements found while implementing (verify, 2026-12-23):
+1. `references` refuses a `__proto__` key explicitly (zod 4.6.7 drops it from records silently).
+2. Report calls validate their queries, so they return `{ ok: true, report } | { ok: false, problems }` like posting.
+3. A reversal also copies the original's references and line memos, besides mirroring the lines.
+4. Optional fields accept `undefined`, never `null` (README).
+5. Extra exported errors: `LedgerStoreDataError` (invalid stored data, an over-limit, out-of-range, out-of-order or
+   repeated-cursor page), `LedgerSeamError` (an invalid clock or id value), `StoreContractViolation`.
+6. `ensureAccounts` reports a code another caller created at the same moment as `unchanged` (insert-if-absent race).
+7. The store contract creates entries with `crypto.randomUUID()` ids and needs `makeStores` to return empty stores for
+   each check.
+8. The income statement leaves out currency sections with no income or expense rows.
+
 ## User error scenarios
 
 (The library's users are host developers; their users' mistakes arrive through them.)
