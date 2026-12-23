@@ -27,6 +27,6 @@
 - [x] 5.1 Write every test in test-plan.md (unit and integration); static checks only (build, typecheck, lint); run NO suites
 - [x] 5.2 `/opsx:verify`; fix every finding
 - [x] 5.3 Mutation check by inspection against test-plan.md
-- [ ] 5.4 `npm run validate` ONCE (build → typecheck → lint → unit → integration): X passed, 0 failed, 0 skipped
-- [ ] 5.5 `npm publish --dry-run` and record the tarball integrity; the owner publishes `0.1.0`
-- [ ] 5.6 `/opsx:archive`
+- [x] 5.4 `npm run validate` ONCE (build → typecheck → lint → unit → integration): unit 49 passed, integration 13 passed, 0 failed, 0 skipped (2026-12-23)
+- [x] 5.5 `npm publish --dry-run` and record the tarball integrity (0.1.0, 179 files, `sha512-rWLb7oEBMG9QvoyvyZttiArT8Q2rYpdsWk0qzNdqGR6KayiyBTkna1HnTBlkJ5mz50MSETxQGqSifyMNrc31ww==`); the owner publishes `0.1.0`
+- [x] 5.6 `/opsx:archive`
