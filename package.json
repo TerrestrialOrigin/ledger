@@ -2,11 +2,26 @@
   "name": "@terrestrialorigin/ledger",
   "version": "0.1.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TerrestrialOrigin/ledger.git"
+  },
+  "homepage": "https://github.com/TerrestrialOrigin/ledger#readme",
+  "bugs": {
+    "url": "https://github.com/TerrestrialOrigin/ledger/issues"
+  },
   "publishConfig": {
     "access": "public"
   },
   "description": "Double-entry bookkeeping for TypeScript: accounts, balanced append-only journal entries, reversals, idempotent posting and JSON reports, with storage left to the host app",
-  "keywords": ["ledger", "double-entry", "bookkeeping", "accounting", "journal", "trial-balance"],
+  "keywords": [
+    "ledger",
+    "double-entry",
+    "bookkeeping",
+    "accounting",
+    "journal",
+    "trial-balance"
+  ],
   "type": "module",
   "sideEffects": false,
   "engines": {
